@@ -1,0 +1,56 @@
+{
+  "articles": [
+    {
+      "id": 111111,
+      "post_type": "Article",
+      "title": "Claude Code で社内ドキュメントRAGを作った話",
+      "slug": "claude-code-rag",
+      "published_at": "2026-08-04T02:10:00.000+09:00",
+      "body_letters_count": 8400,
+      "article_type": "tech",
+      "emoji": "🤖",
+      "liked_count": 128,
+      "path": "/mizoi/articles/claude-code-rag",
+      "user": {
+        "id": 900001,
+        "username": "mizoi",
+        "name": "みぞい"
+      }
+    },
+    {
+      "id": 222222,
+      "post_type": "Article",
+      "title": "LLMのプロンプト設計を型で守る",
+      "slug": "typed-prompt",
+      "published_at": "2026-08-03T21:30:00.000+09:00",
+      "body_letters_count": 5200,
+      "article_type": "tech",
+      "emoji": "🧩",
+      "liked_count": 42,
+      "path": "/someone/articles/typed-prompt",
+      "user": {
+        "id": 900002,
+        "username": "someone",
+        "name": "Someone"
+      }
+    },
+    {
+      "id": 333333,
+      "post_type": "Article",
+      "title": "生成AIの評価パイプラインを組む",
+      "slug": "eval-pipeline",
+      "published_at": "2026-08-03T12:00:00.000+09:00",
+      "body_letters_count": 3100,
+      "article_type": "idea",
+      "emoji": "📊",
+      "liked_count": 7,
+      "path": "/another/articles/eval-pipeline",
+      "user": {
+        "id": 900003,
+        "username": "another",
+        "name": "Another"
+      }
+    }
+  ],
+  "next_page": null
+}

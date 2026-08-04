@@ -1,0 +1,80 @@
+name: Daily AI News Digest
+
+on:
+  schedule:
+    # 07:00 JST = 22:00 UTC（前日）
+    # GitHub Actions の schedule は混雑時に数分〜数十分遅延することがあります
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true にするとメール送信せずプレビューHTMLだけ生成します"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # state/sent_history.json を自動コミットするため
+
+concurrency:
+  group: daily-ai-news
+  cancel-in-progress: false
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Determine dry-run flag
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "dry_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dry_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run digest (dry-run preview)
+        if: steps.mode.outputs.dry_run == 'true'
+        run: python -m ai_news.main --dry-run --output preview.html -v
+
+      - name: Upload preview
+        if: steps.mode.outputs.dry_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-html
+          path: preview.html
+          retention-days: 7
+
+      - name: Run digest (send email)
+        if: steps.mode.outputs.dry_run == 'false'
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          QIITA_TOKEN: ${{ secrets.QIITA_TOKEN }}
+        run: python -m ai_news.main -v
+
+      - name: Commit sent history
+        if: steps.mode.outputs.dry_run == 'false'
+        run: |
+          if [ -n "$(git status --porcelain state/sent_history.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add state/sent_history.json
+            git commit -m "chore: update sent history [skip ci]"
+            git push
+          else
+            echo "履歴に変更はありませんでした"
+          fi

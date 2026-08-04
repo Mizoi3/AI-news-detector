@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns="http://purl.org/rss/1.0/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel rdf:about="https://xtech.nikkei.com/">
+    <title>日経クロステック</title>
+    <link>https://xtech.nikkei.com/</link>
+    <description>ITと製造業の最新ニュース</description>
+    <items>
+      <rdf:Seq>
+        <rdf:li rdf:resource="https://xtech.nikkei.com/atcl/nxt/news/18/00001/"/>
+        <rdf:li rdf:resource="https://xtech.nikkei.com/atcl/nxt/news/18/00002/"/>
+      </rdf:Seq>
+    </items>
+  </channel>
+  <item rdf:about="https://xtech.nikkei.com/atcl/nxt/news/18/00001/">
+    <title>国内企業の生成AI導入率が5割超え、日経クロステック調査</title>
+    <link>https://xtech.nikkei.com/atcl/nxt/news/18/00001/</link>
+    <description>大規模言語モデルの業務利用が一段と広がっている。</description>
+    <dc:date>2026-08-04T09:00:00+09:00</dc:date>
+  </item>
+  <item rdf:about="https://xtech.nikkei.com/atcl/nxt/news/18/00002/">
+    <title>基幹システム刷新、遅延の実態</title>
+    <link>https://xtech.nikkei.com/atcl/nxt/news/18/00002/</link>
+    <description>移行計画の甘さが遅延を招いている。</description>
+    <dc:date>2026-08-04T06:30:00+09:00</dc:date>
+  </item>
+</rdf:RDF>

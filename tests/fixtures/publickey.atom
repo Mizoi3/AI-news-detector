@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Publickey</title>
+  <link href="https://www.publickey1.jp/"/>
+  <updated>2026-08-04T10:00:00+09:00</updated>
+  <id>tag:publickey1.jp,2026:feed</id>
+  <entry>
+    <title>Anthropic、Claude向けの新しいMCPサーバーを公開</title>
+    <link href="https://www.publickey1.jp/blog/26/anthropic_mcp.html"/>
+    <id>tag:publickey1.jp,2026:entry-1</id>
+    <updated>2026-08-04T10:00:00+09:00</updated>
+    <published>2026-08-04T10:00:00+09:00</published>
+    <summary type="html">&lt;p&gt;AIエージェントから外部ツールを扱うための実装が拡充された。&lt;/p&gt;</summary>
+    <author><name>Publickey</name></author>
+  </entry>
+  <entry>
+    <title>新しいコンテナランタイムのベンチマーク結果</title>
+    <link href="https://www.publickey1.jp/blog/26/container_runtime.html"/>
+    <id>tag:publickey1.jp,2026:entry-2</id>
+    <updated>2026-08-04T05:00:00+09:00</updated>
+    <published>2026-08-04T05:00:00+09:00</published>
+    <summary type="html">&lt;p&gt;起動時間とメモリ使用量を比較した。&lt;/p&gt;</summary>
+    <author><name>Publickey</name></author>
+  </entry>
+</feed>

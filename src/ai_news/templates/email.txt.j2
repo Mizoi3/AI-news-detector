@@ -1,0 +1,26 @@
+今日のAIニュース {{ total }}選
+{{ date_label }} ・ {{ source_count }}ソースから選定
+==================================================
+{% for group in groups %}
+
+■ {{ group.label }}（{{ group.articles|length }}本）
+
+{% for article in group.articles %}
+{{ article.number }}. {{ article.title }}
+   {{ article.url }}
+   {{ article.meta }}
+{% if article.summary %}
+   {{ article.summary }}
+{% endif %}
+
+{% endfor %}
+{% endfor %}
+{% if notes %}
+--------------------------------------------------
+{% for note in notes %}
+※ {{ note }}
+{% endfor %}
+{% endif %}
+--------------------------------------------------
+AI-news-detector が毎朝7時にお届けしています。
+選定基準の調整は config/sources.yaml から。

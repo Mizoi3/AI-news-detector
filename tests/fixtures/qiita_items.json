@@ -1,0 +1,41 @@
+[
+  {
+    "id": "abc123",
+    "title": "ChatGPTのFunction Callingを型安全に扱う",
+    "url": "https://qiita.com/example/items/abc123",
+    "created_at": "2026-08-04T01:00:00+09:00",
+    "updated_at": "2026-08-04T01:00:00+09:00",
+    "likes_count": 210,
+    "stocks_count": 88,
+    "comments_count": 4,
+    "body": "# はじめに\nこの記事では ChatGPT の Function Calling を TypeScript で型安全に扱う方法を紹介します。",
+    "tags": [{ "name": "AI", "versions": [] }, { "name": "ChatGPT", "versions": [] }],
+    "user": { "id": "example", "name": "Example User" }
+  },
+  {
+    "id": "def456",
+    "title": "LangChainなしで作るミニRAG",
+    "url": "https://qiita.com/example2/items/def456",
+    "created_at": "2026-08-03T18:00:00+09:00",
+    "updated_at": "2026-08-03T18:00:00+09:00",
+    "likes_count": 35,
+    "stocks_count": 12,
+    "comments_count": 1,
+    "body": "ベクトル検索と大規模言語モデルを組み合わせた最小構成のRAGを実装します。",
+    "tags": [{ "name": "LLM", "versions": [] }],
+    "user": { "id": "example2", "name": "Example Two" }
+  },
+  {
+    "id": "ghi789",
+    "title": "Pythonで書くシンプルなCLIツール",
+    "url": "https://qiita.com/example3/items/ghi789",
+    "created_at": "2026-08-03T09:00:00+09:00",
+    "updated_at": "2026-08-03T09:00:00+09:00",
+    "likes_count": 5,
+    "stocks_count": 1,
+    "comments_count": 0,
+    "body": "argparse を使った小さなCLIの作り方。",
+    "tags": [{ "name": "Python", "versions": [] }],
+    "user": { "id": "example3", "name": "Example Three" }
+  }
+]

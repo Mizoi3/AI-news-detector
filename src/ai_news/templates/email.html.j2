@@ -1,0 +1,63 @@
+<div style="margin:0;padding:0;background-color:#f4f6f8;">
+  <div style="max-width:640px;margin:0 auto;padding:24px 16px;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;color:#1f2933;">
+
+    <div style="padding:20px 24px;background:#1f2933;border-radius:10px 10px 0 0;">
+      <div style="font-size:19px;font-weight:700;color:#ffffff;line-height:1.4;">
+        今日のAIニュース {{ total }}選
+      </div>
+      <div style="font-size:13px;color:#9aa5b1;margin-top:6px;">
+        {{ date_label }} ・ {{ source_count }}ソースから選定
+      </div>
+    </div>
+
+    <div style="background:#ffffff;border-radius:0 0 10px 10px;padding:8px 24px 24px;">
+      {% for group in groups %}
+      <div style="margin-top:24px;">
+        <div style="font-size:15px;font-weight:700;color:#1f2933;padding-bottom:8px;border-bottom:2px solid #e4e7eb;">
+          {{ group.emoji }} {{ group.label }}
+          <span style="font-weight:400;color:#7b8794;font-size:13px;">（{{ group.articles|length }}本）</span>
+        </div>
+
+        {% for article in group.articles %}
+        <div style="padding:16px 0;border-bottom:1px solid #f0f2f5;">
+          <div style="font-size:12px;color:#9aa5b1;margin-bottom:5px;">
+            <span style="color:#7b8794;">{{ article.number }}.</span>
+            {{ article.source_name }}
+            {%- if article.published %} ・ {{ article.published }}{% endif %}
+            {%- if article.engagement_label %} ・ <span style="color:#e07000;">{{ article.engagement_label }}</span>{% endif %}
+          </div>
+
+          <a href="{{ article.url }}" style="font-size:16px;font-weight:600;color:#0b64c8;text-decoration:none;line-height:1.5;">
+            {{ article.title }}
+          </a>
+
+          {% if article.summary %}
+          <div style="font-size:13px;color:#52606d;line-height:1.7;margin-top:7px;">
+            {{ article.summary }}
+          </div>
+          {% endif %}
+
+          {% if article.keywords %}
+          <div style="margin-top:9px;">
+            {% for keyword in article.keywords %}<span style="display:inline-block;font-size:11px;color:#3e4c59;background:#eef2f6;border-radius:3px;padding:2px 7px;margin:0 4px 4px 0;">{{ keyword }}</span>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      {% if notes %}
+      <div style="margin-top:22px;padding:12px 14px;background:#fffbeb;border-left:3px solid #f0b429;font-size:12px;color:#8d6708;line-height:1.7;">
+        {% for note in notes %}<div>{{ note }}</div>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div style="text-align:center;font-size:11px;color:#9aa5b1;padding:18px 8px;line-height:1.7;">
+      AI-news-detector が毎朝7時にお届けしています。<br>
+      選定基準の調整は <code style="background:#e4e7eb;padding:1px 5px;border-radius:3px;">config/sources.yaml</code> から。
+    </div>
+
+  </div>
+</div>

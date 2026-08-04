@@ -1,0 +1,7 @@
+# 6.0.12 未満は sgmllib3k (wheel 無し・ソースビルドが失敗しやすい) に依存するため 6.0.14 を使う
+feedparser==6.0.14
+requests==2.32.3
+# ディストリ同梱の PyYAML と衝突しないよう範囲指定にしている
+PyYAML>=6.0.1,<7
+Jinja2==3.1.4
+python-dateutil==2.9.0.post0

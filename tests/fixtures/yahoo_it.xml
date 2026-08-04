@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Yahoo!ニュース・トピックス - IT</title>
+    <link>https://news.yahoo.co.jp/topics/it</link>
+    <description>Yahoo!ニュースのITトピックス</description>
+    <item>
+      <title>OpenAI、新たな推論モデルを発表</title>
+      <link>https://news.yahoo.co.jp/pickup/1000001?utm_source=rss&amp;utm_medium=feed</link>
+      <description>生成AIの推論性能を大きく引き上げたとしている。</description>
+      <pubDate>Tue, 04 Aug 2026 08:30:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>大手キャリア、通信障害の原因を公表</title>
+      <link>https://news.yahoo.co.jp/pickup/1000002</link>
+      <description>設備更改時の設定誤りが原因だったという。</description>
+      <pubDate>Tue, 04 Aug 2026 07:15:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>［PR］AI活用セミナーのご案内</title>
+      <link>https://news.yahoo.co.jp/pickup/1000003</link>
+      <description>生成AIの導入事例を紹介するセミナーです。</description>
+      <pubDate>Tue, 04 Aug 2026 06:00:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>

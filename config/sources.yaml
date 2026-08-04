@@ -1,0 +1,215 @@
+# =============================================================================
+# AIニュース10選 — 設定ファイル
+#
+# チューニングは基本的にこのファイルだけで完結します。コードを触る必要はありません。
+#   - 配信本数を変えたい      -> genres[].quota
+#   - 情報源を足したい/消したい -> genres[].sources
+#   - 選定の好みを変えたい     -> scoring.weights / genres[].weights
+#   - 拾うキーワードを変えたい  -> keywords
+# =============================================================================
+
+# 合計何本配信するか。各ジャンルの quota 合計と一致させるのが基本。
+# あるジャンルが quota を埋められない場合は、他ジャンルの次点で total まで補充します。
+total: 10
+
+genres:
+  # ---------------------------------------------------------------------------
+  - id: zenn
+    label: Zenn
+    emoji: "📘"
+    quota: 3
+    # 何時間前までの記事を対象にするか（技術記事は流量が少ないので長め）
+    window_hours: 48
+    # このジャンルではキーワード絞り込みをしない（元から AI トピックで集めているため）
+    require_keyword: false
+    sources:
+      - name: Zenn / AI
+        type: zenn
+        topic: ai
+        weight: 1.0
+      - name: Zenn / LLM
+        type: zenn
+        topic: llm
+        weight: 1.0
+      - name: Zenn / 生成AI
+        type: zenn
+        topic: 生成ai
+        weight: 1.0
+      - name: Zenn / ChatGPT
+        type: zenn
+        topic: chatgpt
+        weight: 0.9
+      - name: Zenn / Claude
+        type: zenn
+        topic: claude
+        weight: 0.9
+      - name: Zenn / 機械学習
+        type: zenn
+        topic: 機械学習
+        weight: 0.8
+
+  # ---------------------------------------------------------------------------
+  - id: qiita
+    label: Qiita
+    emoji: "🟢"
+    quota: 3
+    window_hours: 48
+    require_keyword: false
+    sources:
+      - name: Qiita / AI
+        type: qiita
+        tag: AI
+        weight: 1.0
+      - name: Qiita / LLM
+        type: qiita
+        tag: LLM
+        weight: 1.0
+      - name: Qiita / 生成AI
+        type: qiita
+        tag: 生成AI
+        weight: 1.0
+      - name: Qiita / ChatGPT
+        type: qiita
+        tag: ChatGPT
+        weight: 0.9
+      - name: Qiita / Claude
+        type: qiita
+        tag: Claude
+        weight: 0.9
+      - name: Qiita / 機械学習
+        type: qiita
+        tag: 機械学習
+        weight: 0.8
+
+  # ---------------------------------------------------------------------------
+  - id: news
+    label: ニュース
+    emoji: "📰"
+    quota: 4
+    window_hours: 24
+    # 一般ITニュースが混ざるので、AIキーワードを含む記事だけに絞り込む
+    require_keyword: true
+    # ニュースには「いいね数」に相当する指標がないため、
+    # エンゲージメント配点を 0 にして新しさとキーワード適合度で選ぶ
+    weights:
+      engagement: 0.0
+      recency: 0.5
+      keyword: 0.4
+      source: 0.1
+    sources:
+      - name: Yahoo!ニュース IT
+        type: rss
+        url: https://news.yahoo.co.jp/rss/topics/it.xml
+        weight: 0.9
+      - name: 日経クロステック
+        type: rss
+        url: https://xtech.nikkei.com/rss/index.rdf
+        weight: 1.0
+      - name: ITmedia AI+
+        type: rss
+        url: https://rss.itmedia.co.jp/rss/2.0/aiplus.xml
+        weight: 1.0
+      - name: Publickey
+        type: rss
+        url: https://www.publickey1.jp/atom.xml
+        weight: 0.9
+      - name: CNET Japan
+        type: rss
+        url: https://feeds.japan.cnet.com/rss/cnet/all.rdf
+        weight: 0.7
+
+# =============================================================================
+# スコアリング
+#
+#   score = w.engagement * (ジャンル内でのエンゲージメント順位パーセンタイル)
+#         + w.recency    * (経過時間の指数減衰)
+#         + w.keyword    * (キーワード適合度)
+#         + w.source     * (情報源の重み)
+#
+# weights の合計は 1.0 にしておくと score が 0.0〜1.0 に収まって読みやすいです。
+# genres[].weights を書くとそのジャンルだけ上書きされます。
+# =============================================================================
+scoring:
+  weights:
+    engagement: 0.35
+    recency: 0.25
+    keyword: 0.25
+    source: 0.15
+  # 新しさスコアの半減期（時間）。小さくするほど「できたてホヤホヤ」を優先します。
+  recency_half_life_hours: 12
+  # タイトル中のキーワードは本文中よりこの倍率で高く評価する
+  title_match_multiplier: 2.0
+  # キーワード適合度がこの値に達したら満点(1.0)扱いにする
+  keyword_saturation: 4.0
+
+# =============================================================================
+# AI関連キーワード（重み付き）
+# require_keyword: true のジャンルでの絞り込みと、全ジャンルのスコア加点に使われます。
+# 大文字小文字は区別しません。
+# =============================================================================
+keywords:
+  # --- 強いシグナル（これが出てきたらほぼ確実にAIの話）
+  生成AI: 2.0
+  大規模言語モデル: 2.0
+  LLM: 2.0
+  ChatGPT: 1.8
+  Claude: 1.8
+  Gemini: 1.6
+  Copilot: 1.5
+  OpenAI: 1.8
+  Anthropic: 1.8
+  AIエージェント: 2.0
+  マルチモーダル: 1.5
+  RAG: 1.5
+  ディープラーニング: 1.5
+  深層学習: 1.5
+  機械学習: 1.4
+  プロンプト: 1.2
+  ファインチューニング: 1.4
+  推論モデル: 1.5
+  Transformer: 1.3
+  拡散モデル: 1.3
+  # --- 中程度（AI文脈で出やすいが単独では弱い）
+  AI: 1.0
+  人工知能: 1.2
+  MCP: 1.2
+  Copilot Studio: 1.2
+  Gemma: 1.2
+  Llama: 1.2
+  Mistral: 1.0
+  Hugging Face: 1.2
+  LangChain: 1.2
+  NVIDIA: 0.8
+  GPU: 0.6
+  データサイエンス: 0.6
+
+# =============================================================================
+# 除外設定
+# =============================================================================
+exclude:
+  # タイトルにこの語を含む記事は捨てる（広告・PR記事など）
+  title_contains:
+    - "［PR］"
+    - "[PR]"
+    - "【PR】"
+    - "PR:"
+    - "セミナー告知"
+  # このドメインの記事は捨てる
+  domains: []
+
+# =============================================================================
+# 送信済み履歴（同じ記事を二度送らないため）
+# =============================================================================
+history:
+  path: state/sent_history.json
+  # 何日分の履歴を保持するか
+  retention_days: 30
+
+# =============================================================================
+# ネットワーク
+# =============================================================================
+http:
+  timeout_seconds: 20
+  user_agent: "AI-news-detector/1.0 (+https://github.com/Mizoi3/AI-news-detector)"
+  # 1フィードあたり最大取得件数
+  max_items_per_source: 50

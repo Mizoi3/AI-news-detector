@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Zennのai記事</title>
+    <link>https://zenn.dev/topics/ai</link>
+    <description>Zennのaiに関する記事</description>
+    <item>
+      <title>Claude Code で社内ドキュメントRAGを作った話</title>
+      <link>https://zenn.dev/mizoi/articles/claude-code-rag</link>
+      <description>&lt;p&gt;社内のドキュメントを対象にしたRAGを構築した記録です。&lt;/p&gt;</description>
+      <pubDate>Tue, 04 Aug 2026 02:10:00 GMT</pubDate>
+      <dc:creator>みぞい</dc:creator>
+      <guid>https://zenn.dev/mizoi/articles/claude-code-rag</guid>
+    </item>
+    <item>
+      <title>LLMのプロンプト設計を型で守る</title>
+      <link>https://zenn.dev/someone/articles/typed-prompt</link>
+      <description>&lt;p&gt;プロンプトの崩壊を型システムで防ぐ試み。&lt;/p&gt;</description>
+      <pubDate>Mon, 03 Aug 2026 21:30:00 GMT</pubDate>
+      <dc:creator>Someone</dc:creator>
+      <guid>https://zenn.dev/someone/articles/typed-prompt</guid>
+    </item>
+  </channel>
+</rss>
